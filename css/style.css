@@ -1,0 +1,253 @@
+
+
+:root {
+  --primary: #183d32;   
+  --accent:  #d6a84f;   
+  --neutral: #faf7f0;   
+
+  --font-main: Georgia, "Times New Roman", serif;
+  --fs-display: clamp(2.8rem, 6vw, 5rem);   
+  --fs-h2:      clamp(2rem, 4vw, 2.8rem);   
+  --fs-h3:      1.3rem;                     
+  --fs-body:    1.05rem;                    
+  --fs-small:   0.92rem;                    
+  --space-xs: 0.5rem;
+  --space-sm: 0.85rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.25rem;
+  --space-section: 5rem;
+  --space-card: 1.5rem;
+
+  --content-width: 1120px;
+  --radius: 2px;
+  --transition: 180ms ease;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--neutral);
+  color: var(--primary);      
+  font-family: var(--font-main);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+}
+
+header {
+  min-height: 88px;
+  padding: 1rem max(6vw, calc((100vw - var(--content-width)) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  background: var(--primary);
+  color: var(--neutral);
+}
+
+header h1 {
+  margin: 0;
+  color: var(--neutral);
+  font-size: 1.65rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  color: var(--neutral);
+  font-size: 0.98rem;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: var(--accent);
+}
+
+
+#hero {
+  min-height: 570px;
+  padding: 7rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--neutral);
+  background: var(--primary);
+  border-top: 1px solid rgba(250, 247, 240, 0.14);
+}
+
+#hero h2 {
+  max-width: 850px;
+  margin: 0 0 1.25rem;
+  color: var(--neutral);
+  font-size: var(--fs-display);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+#hero p {
+  max-width: 620px;
+  margin: 0 0 2.25rem;
+  color: var(--neutral);
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+
+button {
+  min-height: 52px;
+  padding: 0.85rem 1.8rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--primary);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+button:hover {
+  background: var(--neutral);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+
+main > section:not(#hero) {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-section) 1.5rem;
+}
+
+main > section h2 {
+  margin: 0 0 1.25rem;
+  color: var(--primary);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+#about p {
+  max-width: 760px;
+  margin: 0;
+  font-size: var(--fs-body);
+}
+
+
+#menu-highlights ul {
+  margin: var(--space-md) 0 0;
+  padding-left: 1.25rem;
+}
+
+#menu-highlights li {
+  margin-bottom: var(--space-card);
+  padding-left: 0.4rem;
+}
+
+#menu-highlights h3 {
+  margin: 0 0 0.35rem;
+  font-size: var(--fs-h3);
+}
+
+#menu-highlights li p {
+  margin: 0;
+}
+
+
+#opening-hours dl {
+  max-width: 520px;
+  margin: var(--space-md) 0 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-sm) 2rem;
+}
+
+#opening-hours dt {
+  font-weight: 700;
+}
+
+#opening-hours dd {
+  margin: 0;
+  text-align: right;
+}
+
+
+footer {
+  padding: 2rem 1.5rem;
+  background: var(--primary);
+  color: var(--neutral);
+  text-align: center;
+}
+
+footer p {
+  margin: 0.25rem 0;
+  font-size: var(--fs-small);
+}
+
+
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+
+  #hero {
+    min-height: 500px;
+    padding: 5rem 1.5rem;
+  }
+
+  #hero h2 {
+    font-size: clamp(2.5rem, 12vw, 3.6rem);
+  }
+
+  main > section:not(#hero) {
+    padding: 3.5rem 1.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  #opening-hours dl {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  #opening-hours dd {
+    margin-bottom: 0.8rem;
+    text-align: left;
+  }
+}

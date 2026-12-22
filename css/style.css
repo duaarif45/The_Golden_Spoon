@@ -1,16 +1,15 @@
-
-
 :root {
   --primary: #183d32;
-  --accent:  #d6a84f;
+  --accent: #d6a84f;
   --neutral: #faf7f0;
 
   --font-main: Georgia, "Times New Roman", serif;
-  --fs-display: clamp(2.8rem, 6vw, 5rem);
-  --fs-h2:      clamp(2rem, 4vw, 2.8rem);
-  --fs-h3:      1.3rem;
-  --fs-body:    1.05rem;
-  --fs-small:   0.92rem;
+
+  --fs-display: clamp(2.3rem, 7vw, 5rem);
+  --fs-h2: clamp(1.8rem, 4vw, 2.8rem);
+  --fs-h3: 1.3rem;
+  --fs-body: 1.05rem;
+  --fs-small: 0.92rem;
 
   --space-xs: 0.5rem;
   --space-sm: 0.85rem;
@@ -34,6 +33,7 @@ html {
 
 body {
   margin: 0;
+  width: 100%;
   background: var(--neutral);
   color: var(--primary);
   font-family: var(--font-main);
@@ -42,12 +42,11 @@ body {
 }
 
 header {
-  min-height: 88px;
-  padding: 1rem max(6vw, calc((100vw - var(--content-width)) / 2));
   display: flex;
-  align-items: center;
-  justify-content: space-between; 
-  gap: var(--space-lg);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1rem;
   background: var(--primary);
   color: var(--neutral);
 }
@@ -60,16 +59,26 @@ header h1 {
   letter-spacing: 0.02em;
 }
 
+nav {
+  width: 100%;
+}
+
 nav ul {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-lg);
+  gap: 0.25rem 0.5rem;   
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
   color: var(--neutral);
   font-size: 0.98rem;
   text-decoration: none;
@@ -82,8 +91,8 @@ nav a:focus-visible {
 }
 
 #hero {
-  min-height: 570px;
-  padding: 7rem 1.5rem;
+  min-height: 460px;
+  padding: 4rem 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -106,14 +115,15 @@ nav a:focus-visible {
 
 #hero p {
   max-width: 620px;
-  margin: 0 0 2.25rem;
+  margin: 0 0 2rem;
   color: var(--neutral);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   line-height: 1.8;
 }
 
 button {
   min-height: 52px;
+  max-width: 100%;
   padding: 0.85rem 1.8rem;
   border: 1px solid var(--accent);
   border-radius: var(--radius);
@@ -123,7 +133,9 @@ button {
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background var(--transition), color var(--transition), transform var(--transition);
+  transition: background var(--transition),
+    color var(--transition),
+    transform var(--transition);
 }
 
 button:hover {
@@ -139,9 +151,11 @@ a:focus-visible {
 }
 
 main > section:not(#hero) {
+  width: 100%;
   max-width: var(--content-width);
+  min-width: 0;
   margin: 0 auto;
-  padding: var(--space-section) 1.5rem;
+  padding: 3.5rem 1rem;
 }
 
 main > section h2 {
@@ -159,20 +173,20 @@ main > section h2 {
 }
 
 
-
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   gap: var(--space-card);
   margin-top: var(--space-md);
 }
 
 .menu-card {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
   padding: var(--space-card);
-  background: #ffffff; 
+  background: #ffffff;
   border: 1px solid rgba(24, 61, 50, 0.12);
   border-radius: var(--radius);
 }
@@ -191,20 +205,21 @@ main > section h2 {
 }
 
 .menu-card .price {
-  margin-top: auto; 
+  margin-top: auto;
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(24, 61, 50, 0.15);
   font-weight: 700;
   font-size: var(--fs-body);
   color: var(--primary);
-  border-top: 1px solid rgba(24, 61, 50, 0.15);
-  padding-top: var(--space-sm);
 }
+
 
 #opening-hours dl {
   max-width: 520px;
   margin: var(--space-md) 0 0;
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--space-sm) 2rem;
+  grid-template-columns: 1fr;
+  gap: 0.2rem;
 }
 
 #opening-hours dt {
@@ -212,12 +227,12 @@ main > section h2 {
 }
 
 #opening-hours dd {
-  margin: 0;
-  text-align: right;
+  margin: 0 0 0.8rem;
+  text-align: left;
 }
 
 footer {
-  padding: 2rem 1.5rem;
+  padding: 2rem 1rem;
   background: var(--primary);
   color: var(--neutral);
   text-align: center;
@@ -226,55 +241,93 @@ footer {
 footer p {
   margin: 0.25rem 0;
   font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+  word-break: break-word;  
 }
 
-@media (max-width: 900px) {
-  .menu-grid {
-    grid-template-columns: repeat(2, 1fr); 
+
+@media (max-width: 480px) {
+
+  #hero {
+    min-height: 380px;     
+    padding: 3rem 1rem;
+  }
+
+  button {
+    width: 100%;           
+    padding: 0.85rem 1rem;
   }
 }
 
-@media (max-width: 600px) {
-  .menu-grid {
-    grid-template-columns: 1fr; 
-  }
-}
 
-@media (max-width: 700px) {
+@media (min-width: 481px) {
+
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
     padding: 1.25rem 1.5rem;
   }
 
-  nav ul {
-    flex-wrap: wrap;
-    gap: 0.75rem 1.25rem;
-  }
-
   #hero {
-    min-height: 500px;
     padding: 5rem 1.5rem;
   }
 
-  #hero h2 {
-    font-size: clamp(2.5rem, 12vw, 3.6rem);
-  }
-
   main > section:not(#hero) {
-    padding: 3.5rem 1.5rem;
+    padding: 4rem 1.5rem;
   }
-}
 
-@media (max-width: 420px) {
   #opening-hours dl {
-    grid-template-columns: 1fr;
-    gap: 0.2rem;
+    grid-template-columns: 1fr minmax(120px, auto);  
+    gap: var(--space-sm) 2rem;
   }
 
   #opening-hours dd {
-    margin-bottom: 0.8rem;
-    text-align: left;
+    margin: 0;
+    text-align: right;
+  }
+}
+
+
+@media (min-width: 769px) {
+
+  header {
+    min-height: 88px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    padding: 1rem max(6vw, calc((100vw - var(--content-width)) / 2));
+  }
+
+  nav {
+    width: auto;
+  }
+
+  nav ul {
+    flex-wrap: nowrap;
+    gap: var(--space-lg);
+  }
+
+  nav a {
+    padding: 0.5rem;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #hero {
+    min-height: 570px;
+    padding: 7rem 1.5rem;
+  }
+
+  #hero p {
+    font-size: 1.15rem;
+  }
+
+  main > section:not(#hero) {
+    padding: var(--space-section) 1.5rem;
   }
 }

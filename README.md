@@ -29,7 +29,19 @@ block rather than opening a booking form — a real client would want a modal or
 a dedicated reservation page, which I would build next, along with real food
 photography and moving the stylesheet into a build step.
 
-## Screenshots
+
+## 1-Minute Walkthrough
+
+1. **Desktop hero (>=769px):** Full-height green hero, centered display
+   headline, gold "Reserve a table" button, horizontal nav with gold hover
+   states.
+2. **Desktop menu grid:** Three-column card grid; prices bottom-aligned across
+   cards via margin-top: auto.
+3. **Mobile (<=480px):** Stacked header, wrapping nav, single-column menu,
+   full-width CTA button.
+4. **Footer + contact:** Three-column footer grid collapsing to two then one
+   column; the CTA and nav Contact link both land here.
+
 
 ## Screenshots
 
@@ -47,17 +59,6 @@ photography and moving the stylesheet into a build step.
 </table>
 
 
-## 1-Minute Walkthrough
-
-1. **Desktop hero (>=769px):** Full-height green hero, centered display
-   headline, gold "Reserve a table" button, horizontal nav with gold hover
-   states.
-2. **Desktop menu grid:** Three-column card grid; prices bottom-aligned across
-   cards via margin-top: auto.
-3. **Mobile (<=480px):** Stacked header, wrapping nav, single-column menu,
-   full-width CTA button.
-4. **Footer + contact:** Three-column footer grid collapsing to two then one
-   column; the CTA and nav Contact link both land here.
 
 ## How to View
 

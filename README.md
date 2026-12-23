@@ -1,41 +1,68 @@
 # The Golden Spoon — Restaurant Homepage
 
+**Intern:** DUa M.Arif
+**Date:** 24 December 2026
+**Project:** Week 1 Demo — Front-End Web Development Internship
+
+## Delivery Note
+
+This delivery contains the completed homepage for The Golden Spoon, a fictional
+neighbourhood restaurant. The page includes a header with five-item navigation
+(Home, About, Menu, Hours, Contact), a full-width hero with a gold "Reserve a
+table" call-to-action that scrolls to the contact details, an "About us"
+section, a six-item menu highlights grid with PKR pricing, an opening-hours
+schedule, and a working footer with fictional contact details and hours.
+
+Design choices were driven by the brand's warm, classic character: a deep green
+(#183d32) and gold (#d6a84f) palette on an off-white neutral (#faf7f0), a
+single serif typeface (Georgia) for a traditional restaurant feel, and a fluid
+type scale using clamp() so headings stay readable from small phones to desktop.
+
+The layout is mobile-first: the menu grid moves from one column to two at 481px
+and three at 769px, the header switches from stacked to horizontal at 769px,
+and all interactive targets meet a 44px minimum height with visible
+:focus-visible outlines for keyboard users. Smooth scrolling is enabled
+globally so all anchor links feel intentional.
+
+One honest weakness: the "Reserve a table" CTA scrolls to the footer contact
+block rather than opening a booking form — a real client would want a modal or
+a dedicated reservation page, which I would build next, along with real food
+photography and moving the stylesheet into a build step.
+
+## Screenshots
+
+### Desktop View
+<img src="images/desktop.png" width="700" alt="Desktop Preview">
+
+### Mobile View
+<img src="images/mobile.png" width="250" alt="Mobile Preview"> 
+
+## 1-Minute Walkthrough
+
+1. **Desktop hero (>=769px):** Full-height green hero, centered display
+   headline, gold "Reserve a table" button, horizontal nav with gold hover
+   states.
+2. **Desktop menu grid:** Three-column card grid; prices bottom-aligned across
+   cards via margin-top: auto.
+3. **Mobile (<=480px):** Stacked header, wrapping nav, single-column menu,
+   full-width CTA button.
+4. **Footer + contact:** Three-column footer grid collapsing to two then one
+   column; the CTA and nav Contact link both land here.
+
+## How to View
+
+Open `index.html` in any modern browser. No build step is required.
+
 ## Project Structure
-- `index.html` — homepage skeleton
-- `css/style.css` — linked stylesheet
-- `images/` — image assets folder
 
-## Semantic Tag Choices
-- `header` — site title and primary navigation
-- `nav` — main navigation links
-- `main` — primary page content
-- `section` — hero, about, menu highlights, and opening hours
-- `footer` — copyright and address
-
-## Responsive Design (Mobile First)
-
-### Breakpoints
-- **Small phone (<=480px):** Hero min-height reduced to 380px, button becomes
-  full-width for a comfortable tap target, nav links wrap with row spacing so
-  nothing overlaps.
-- **Tablet (481px–768px):** Menu grid → 2 columns, header padding increases,
-  opening hours `dl` becomes a 2-column grid (`1fr minmax(120px, auto)`).
-- **Desktop (769px+):** Menu grid → 3 columns, header becomes a single row
-  with nav pushed right, hero grows to 570px min-height.
-
-### Mobile Usability
-- All tap targets ≥44px (`nav a` 44px, `button` 52px).
-- Base font size 1.05rem for readability.
-- Hero headline uses `clamp(2.5rem, 7vw, 5rem)` so it scales down smoothly.
-
-### Overflow Prevention at 360px
-- `box-sizing: border-box` globally.
-- `min-width: 0` on grid/flex children.
-- `overflow-wrap: anywhere` + `word-break: break-word` on footer.
-- `max-width: 100%` on button.
-
-Tested at 360px width: no horizontal scrolling, no overlap anywhere.
-
-## Note
-A fictional restaurant homepage built with semantic HTML5. HTML validated with
-no unclosed tags. Fully responsive with mobile-first CSS.
+THE-GOLDEN-SPOON/
+│
+├── css/
+│   └── style.css
+│
+├── images/
+│   ├── desktop.png
+│   └── mobile.png
+│
+├── index.html
+└── README.md

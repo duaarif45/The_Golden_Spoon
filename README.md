@@ -31,11 +31,21 @@ photography and moving the stylesheet into a build step.
 
 ## Screenshots
 
-### Desktop View
-<img src="images/desktop.png" width="700" alt="Desktop Preview">
+## Screenshots
 
-### Mobile View
-<img src="images/mobile.png" width="250" alt="Mobile Preview"> 
+<table>
+  <tr>
+    <td align="center" width="70%">
+      <img src="images/desktop.png" alt="Desktop view" width="100%">
+      <br><sub><b>Desktop View (1440px)</b></sub>
+    </td>
+    <td align="center" width="30%">
+      <img src="images/mobile.png" alt="Mobile view" width="100%">
+      <br><sub><b>Mobile View (375px)</b></sub>
+    </td>
+  </tr>
+</table>
+
 
 ## 1-Minute Walkthrough
 

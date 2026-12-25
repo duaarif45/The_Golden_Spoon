@@ -1,75 +1,101 @@
 # The Golden Spoon — Restaurant Homepage
 
-**Intern:** DUa M.Arif
-**Date:** 24 December 2026
-**Project:** Week 1 Demo — Front-End Web Development Internship
+**Intern:** Dua M. Arif  
+**Date:** 26 December 2026  
+**Project:** Day 6 — JavaScript Basics: Interactive Menu Filter  
+**Internship:** Front-End Web Development
 
-## Delivery Note
+---
 
-This delivery contains the completed homepage for The Golden Spoon, a fictional
-neighbourhood restaurant. The page includes a header with five-item navigation
-(Home, About, Menu, Hours, Contact), a full-width hero with a gold "Reserve a
-table" call-to-action that scrolls to the contact details, an "About us"
-section, a six-item menu highlights grid with PKR pricing, an opening-hours
-schedule, and a working footer with fictional contact details and hours.
+## Project Overview
 
-Design choices were driven by the brand's warm, classic character: a deep green
-(#183d32) and gold (#d6a84f) palette on an off-white neutral (#faf7f0), a
-single serif typeface (Georgia) for a traditional restaurant feel, and a fluid
-type scale using clamp() so headings stay readable from small phones to desktop.
+The Golden Spoon is a fictional neighbourhood restaurant homepage developed as part of my Front-End Web Development Internship.
 
-The layout is mobile-first: the menu grid moves from one column to two at 481px
-and three at 769px, the header switches from stacked to horizontal at 769px,
-and all interactive targets meet a 44px minimum height with visible
-:focus-visible outlines for keyboard users. Smooth scrolling is enabled
-globally so all anchor links feel intentional.
+The website features a clean, responsive layout with an elegant restaurant-inspired design. It includes a navigation header, hero section, about section, interactive menu, opening hours, and a contact footer.
 
-One honest weakness: the "Reserve a table" CTA scrolls to the footer contact
-block rather than opening a booking form — a real client would want a modal or
-a dedicated reservation page, which I would build next, along with real food
-photography and moving the stylesheet into a build step.
+For Day 6, I added an interactive menu filtering feature using JavaScript, allowing visitors to explore menu items by category without reloading the page.
 
+## Features
 
-## 1-Minute Walkthrough
+- **Responsive Navigation:** Navigation links for Home, About, Menu, Hours, and Contact.
+- **Hero Section:** Restaurant introduction with a Reserve a Table call-to-action.
+- **About Section:** Short introduction to the restaurant.
+- **Interactive Menu:** Six menu items with PKR pricing.
+- **Category Filtering:** Four filter buttons — All, Starters, Mains, and Desserts.
+- **Active Button State:** The selected category is visually highlighted.
+- **Instant Filtering:** Menu items update without page reloads.
+- **Opening Hours:** Weekly restaurant schedule.
+- **Contact Footer:** Fictional address, phone number, email, and opening hours.
+- **Responsive Layout:** Optimised for mobile, tablet, and desktop screens.
 
-1. **Desktop hero (>=769px):** Full-height green hero, centered display
-   headline, gold "Reserve a table" button, horizontal nav with gold hover
-   states.
-2. **Desktop menu grid:** Three-column card grid; prices bottom-aligned across
-   cards via margin-top: auto.
-3. **Mobile (<=480px):** Stacked header, wrapping nav, single-column menu,
-   full-width CTA button.
-4. **Footer + contact:** Three-column footer grid collapsing to two then one
-   column; the CTA and nav Contact link both land here.
+## Menu Categories
 
+| Category | Menu Items |
+|---|---|
+| Starters | Roasted Pumpkin Soup |
+| Mains | Herb-crusted Salmon, Wild Mushroom Risotto, Spiced Lamb Kofta, Smoked Chicken Burger |
+| Desserts | Dark Chocolate Tart |
+
+The **All** filter displays all six menu items.
+
+## Design Choices
+
+The design follows a warm, classic restaurant identity using a three-colour palette:
+
+- Deep Forest Green: `#183d32`
+- Warm Gold: `#d6a84f`
+- Warm Cream: `#faf7f0`
+
+Georgia is used as the primary typeface to create a traditional restaurant feel.
+
+The layout uses CSS Flexbox and Grid, with responsive breakpoints at 480px, 481px, and 769px to maintain usability across different screen sizes.
+
+## JavaScript Functionality
+
+The interactive menu filter is implemented in a separate `js/main.js` file.
+
+JavaScript features used:
+
+- `querySelectorAll()` to select filter buttons and menu cards.
+- `addEventListener()` to handle button clicks.
+- `dataset` to identify menu categories.
+- `forEach()` to iterate through buttons and cards.
+- `if/else` conditions to show or hide matching menu items.
+- `classList` to update the active button.
+- `setAttribute()` to update the accessibility state.
+
+The filtering works repeatedly without refreshing the page.
 
 ## Screenshots
 
-<table>
-  <tr>
-    <td align="center" width="70%">
-      <img src="images/desktop.png" alt="Desktop view" width="100%">
-      <br><sub><b>Desktop View (1440px)</b></sub>
-    </td>
-    <td align="center" width="30%">
-      <img src="images/mobile.png" alt="Mobile view" width="100%">
-      <br><sub><b>Mobile View (375px)</b></sub>
-    </td>
-  </tr>
-</table>
+### Desktop View (1440px)
 
+![Desktop View](images/desktop.png)
 
+### Mobile View (375px)
+
+![Mobile View](images/mobile.png)
 
 ## How to View
 
-Open `index.html` in any modern browser. No build step is required.
+1. Download or clone the project.
+2. Open the project folder.
+3. Open `index.html` in any modern web browser.
+4. Navigate to the Menu section.
+5. Test All, Starters, Mains, and Desserts filters.
+
+No build step or external JavaScript library is required.
 
 ## Project Structure
 
+```text
 THE-GOLDEN-SPOON/
 │
 ├── css/
 │   └── style.css
+│
+├── js/
+│   └── main.js
 │
 ├── images/
 │   ├── desktop.png
@@ -77,3 +103,26 @@ THE-GOLDEN-SPOON/
 │
 ├── index.html
 └── README.md
+```
+
+## Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript (Vanilla JS)
+- CSS Flexbox
+- CSS Grid
+- Responsive Web Design
+
+## Future Improvements
+
+- Add a functional table reservation form.
+- Include real restaurant and food photography.
+- Add more menu categories and items.
+- Improve menu interactions with subtle animations.
+
+---
+
+**Project:** The Golden Spoon  
+**Internship Task:** Day 6 — Interactive Menu Filter  
+**Developed by:** Dua M. Arif

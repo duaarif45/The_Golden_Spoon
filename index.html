@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,6 +20,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#menu-highlights">Menu</a></li>
         <li><a href="#opening-hours">Hours</a></li>
+        <li><a href="#booking">Booking</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -36,7 +36,7 @@
         crafted with care in the heart of the city.
       </p>
 
-      <a href="#contact" class="button">Reserve a table</a>
+      <a href="#booking" class="button">Reserve a table</a>
     </section>
 
     <section id="about">
@@ -57,105 +57,55 @@
 
       <div class="menu-filters" aria-label="Filter menu by category">
 
-        <button
-          type="button"
-          class="filter-btn active"
-          data-filter="all"
-          aria-pressed="true">
-          All
-        </button>
+        <button type="button" class="filter-btn active"
+          data-filter="all" aria-pressed="true">All</button>
 
-        <button
-          type="button"
-          class="filter-btn"
-          data-filter="starters"
-          aria-pressed="false">
-          Starters
-        </button>
+        <button type="button" class="filter-btn"
+          data-filter="starters" aria-pressed="false">Starters</button>
 
-        <button
-          type="button"
-          class="filter-btn"
-          data-filter="mains"
-          aria-pressed="false">
-          Mains
-        </button>
+        <button type="button" class="filter-btn"
+          data-filter="mains" aria-pressed="false">Mains</button>
 
-        <button
-          type="button"
-          class="filter-btn"
-          data-filter="desserts"
-          aria-pressed="false">
-          Desserts
-        </button>
+        <button type="button" class="filter-btn"
+          data-filter="desserts" aria-pressed="false">Desserts</button>
 
       </div>
+
       <div class="menu-grid">
 
         <article class="menu-card" data-category="mains">
           <h3>Herb-crusted salmon</h3>
-
-          <p>
-            Pan-seared salmon with lemon-dill sauce
-            and roasted seasonal vegetables.
-          </p>
-
+          <p>Pan-seared salmon with lemon-dill sauce and roasted seasonal vegetables.</p>
           <span class="price">PKR 2,800</span>
         </article>
 
         <article class="menu-card" data-category="mains">
           <h3>Wild mushroom risotto</h3>
-
-          <p>
-            Creamy arborio rice with porcini,
-            thyme, and aged parmesan.
-          </p>
-
+          <p>Creamy arborio rice with porcini, thyme, and aged parmesan.</p>
           <span class="price">PKR 2,200</span>
         </article>
 
         <article class="menu-card" data-category="desserts">
           <h3>Dark chocolate tart</h3>
-
-          <p>
-            Rich 70% cocoa tart with a hint of
-            sea salt and fresh berries.
-          </p>
-
+          <p>Rich 70% cocoa tart with a hint of sea salt and fresh berries.</p>
           <span class="price">PKR 1,100</span>
         </article>
 
         <article class="menu-card" data-category="mains">
           <h3>Spiced lamb kofta</h3>
-
-          <p>
-            Char-grilled minced lamb skewers
-            with mint yogurt and warm flatbread.
-          </p>
-
+          <p>Char-grilled minced lamb skewers with mint yogurt and warm flatbread.</p>
           <span class="price">PKR 2,600</span>
         </article>
 
         <article class="menu-card" data-category="starters">
           <h3>Roasted pumpkin soup</h3>
-
-          <p>
-            Velvety roasted pumpkin with toasted
-            seeds and a swirl of cream.
-          </p>
-
+          <p>Velvety roasted pumpkin with toasted seeds and a swirl of cream.</p>
           <span class="price">PKR 950</span>
         </article>
 
         <article class="menu-card" data-category="mains">
           <h3>Smoked chicken burger</h3>
-
-          <p>
-            Flame-grilled chicken breast with
-            smoked cheese, lettuce, and garlic
-            aioli in a brioche bun.
-          </p>
-
+          <p>Flame-grilled chicken breast with smoked cheese, lettuce, and garlic aioli in a brioche bun.</p>
           <span class="price">PKR 1,750</span>
         </article>
 
@@ -164,6 +114,7 @@
 
     <section id="opening-hours">
       <h2>Opening hours</h2>
+
       <dl>
         <dt>Monday – Thursday</dt>
         <dd>12:00 – 22:00</dd>
@@ -174,6 +125,101 @@
         <dt>Sunday</dt>
         <dd>12:00 – 21:00</dd>
       </dl>
+    </section>
+
+
+    <section id="booking">
+
+      <h2>Book a table</h2>
+
+      <p class="booking-intro">
+        Planning a visit? Fill in the details below
+        and reserve your table with us.
+      </p>
+
+      <form id="booking-form" novalidate>
+
+        <div class="form-group">
+          <label for="customer-name">Full name</label>
+          <input
+            type="text"
+            id="customer-name"
+            name="customerName"
+            autocomplete="name"
+            placeholder="Enter your full name"
+            aria-describedby="name-error"
+            required
+          >
+          <span class="error-message" id="name-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone number</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            autocomplete="tel"
+            placeholder="+92 300 1234567"
+            aria-describedby="phone-error"
+            required
+          >
+          <span class="error-message" id="phone-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="booking-date">Booking date</label>
+          <input
+            type="date"
+            id="booking-date"
+            name="bookingDate"
+            aria-describedby="date-error"
+            required
+          >
+          <span class="error-message" id="date-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="guests">Number of guests</label>
+          <input
+            type="number"
+            id="guests"
+            name="guests"
+            min="1"
+            max="12"
+            step="1"
+            placeholder="1–12 guests"
+            aria-describedby="guests-error"
+            required
+          >
+          <span class="error-message" id="guests-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="booking-note">Special note (optional)</label>
+          <textarea
+            id="booking-note"
+            name="note"
+            rows="4"
+            placeholder="Any special requests?"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="button">
+          Confirm booking
+        </button>
+
+        <div
+          id="booking-success"
+          class="booking-success"
+          role="status"
+          aria-live="polite"
+          tabindex="-1"
+          hidden>
+        </div>
+
+      </form>
+
     </section>
 
   </main>

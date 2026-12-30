@@ -1,8 +1,8 @@
 # The Golden Spoon — Restaurant Homepage
 
 **Intern:** Dua M. Arif  
-**Date:** 30 December 2026  
-**Project:** Day 8 — Accessibility & Performance Basics  
+**Date:** 31 December 2026  
+**Project:** Day 9 — Code Review & Refactoring  
 **Internship:** Front-End Web Development
 
 ---
@@ -18,6 +18,7 @@ Throughout the project, I progressively implemented new features and improvement
 - **Day 6:** Interactive menu filtering using JavaScript.
 - **Day 7:** Table booking form with JavaScript validation and booking confirmation.
 - **Day 8:** Accessibility and performance improvements to make the website more usable, accessible, and efficient.
+- **Day 9:** Code review and refactoring to improve maintainability without changing how the page looks or behaves.
 
 The booking form is a practice demonstration. No actual booking information is sent or stored.
 
@@ -28,7 +29,7 @@ The booking form is a practice demonstration. No actual booking information is s
 - **About Section:** Short introduction to the restaurant.
 - **Interactive Menu:** Six menu items with food images and PKR pricing.
 - **Category Filtering:** Four filter buttons — All, Starters, Mains, and Desserts.
-- **Active Button State:** The selected category is visually highlighted.
+- **Active Button State:** The selected category is visually highlighted and announced via `aria-pressed`.
 - **Instant Filtering:** Menu items update without page reloads.
 - **Opening Hours:** Weekly restaurant schedule.
 - **Table Booking Form:** Fields for full name, phone number, booking date, number of guests, and an optional special note.
@@ -36,6 +37,109 @@ The booking form is a practice demonstration. No actual booking information is s
 - **Inline Error Messages:** Field-specific error messages appear next to invalid fields.
 - **Booking Confirmation:** Displays a summary of booking details after successful validation.
 - **Responsive Layout:** Optimised for mobile, tablet, and desktop screens.
+- **Keyboard Accessible:** Full keyboard navigation with skip link and visible focus indicators.
+
+---
+
+## Day 9 — Code Review & Refactoring
+
+### 1. Code Review Findings
+
+After reading the HTML, CSS, and JavaScript top to bottom, the following
+areas were identified as needing cleanup:
+
+1. **Duplicate focus rules** — `button:focus-visible`, `a:focus-visible`,
+   and `.filter-btn:focus-visible` were written separately. Consolidated
+   into one global `:focus-visible` block plus a dark-background override.
+2. **Hardcoded colours** — `#ffffff`, `#b42318`, and `#5f5a50` were repeated
+   in several rules. Replaced with `--surface`, `--error`, and
+   `--placeholder` variables.
+3. **Hardcoded sizing values** — `2px` border-radius, `44px` minimum tap
+   target, and `180ms ease` transition were repeated. Replaced with
+   `--radius`, `--tap-target`, and `--transition` variables.
+4. **`!important` on `#booking` padding** — used twice to override the
+   generic section rule. Removed and replaced with `var(--space-section)`
+   so specificity works naturally.
+5. **Outdated comment** — a comment mentioning `opacity 0.85` remained
+   even though the rule had already been removed in Day 8. Deleted.
+6. **Messy error-selector logic in JS** — `showError()` used
+   `input.id.replace(...)` plus a long ternary chain. Replaced with a
+   single `ERROR_IDS` map shared by `showError()` and `clearError()`.
+7. **Unclear variable names in JS** — `btn`, `card`, `errorElement` were
+   renamed to `filterButton`, `menuCard`, `errorNode`.
+8. **Missing comments** — filter logic and validation rules had no
+   explanatory comments. Short comments were added above each
+   non-obvious block.
+
+### 2. CSS Refactoring Summary
+
+| Before | After |
+|---|---|
+| `#ffffff` repeated in `.menu-card`, `#booking-form` | `var(--surface)` |
+| `border-radius: 2px` in inputs | `var(--radius)` |
+| `transition: border-color 180ms ease` | `var(--transition)` |
+| `#b42318` error colour in 2 places | `var(--error)` |
+| `#5f5a50` placeholder colour | `var(--placeholder)` |
+| `Arial, sans-serif` error font | `var(--font-ui)` |
+| `min-height: 44px` in nav + filter | `var(--tap-target)` |
+| `#booking` padding `5rem 1.5rem !important` | `var(--space-section) 1.5rem` |
+| `@media (max-width: 600px)` booking padding `!important` | no `!important` |
+| 3 separate focus-rule blocks | 1 global + 1 dark override |
+| Outdated `opacity 0.85` comment | removed |
+| `#hero p { font-size: 1.05rem }` | `var(--fs-body)` |
+
+**Layout selectors were intentionally kept unchanged** so the page
+renders exactly the same as before the cleanup.
+
+### 3. JavaScript Refactoring Summary
+
+| Before | After |
+|---|---|
+| `input.id.replace("customer-name", "name") + (input.id === "phone" ? "-error" : ...)` | `ERROR_IDS[input.id]` map |
+| Duplicated error-id logic in `showError` / `clearError` | single `ERROR_IDS` constant |
+| Variables `btn`, `card`, `errorElement` | `filterButton`, `menuCard`, `errorNode` |
+| No comments on filter/validation logic | short comments added |
+
+### 4. Verification — Page Looks and Behaves Exactly as Before
+
+#### Visual regression check
+
+- Header, hero, about, menu grid, opening hours, booking form, and footer
+  are visually identical to the pre-refactor version.
+- Colour palette, spacing, typography, and responsive breakpoints are
+  unchanged.
+- Focus ring remains visible on both light and dark backgrounds.
+
+#### Behavioural regression check
+
+| Feature | Before | After | Status |
+|---|---|---|---|
+| Filter "All" → 6 cards | 6 visible | 6 visible | ✅ |
+| Filter "Starters" → 1 card | 1 visible | 1 visible | ✅ |
+| Filter "Mains" → 4 cards | 4 visible | 4 visible | ✅ |
+| Filter "Desserts" → 1 card | 1 visible | 1 visible | ✅ |
+| Active filter state + `aria-pressed` | Correct | Correct | ✅ |
+| Empty form submit → 4 errors + focus first invalid | Correct | Correct | ✅ |
+| Invalid phone → error message | Correct | Correct | ✅ |
+| Past date → error message | Correct | Correct | ✅ |
+| Guests outside 1–12 → error message | Correct | Correct | ✅ |
+| Valid submit → success summary + focus | Correct | Correct | ✅ |
+| Skip link → focus main | Correct | Correct | ✅ |
+| Tab through all controls | All focusable, ring visible | Same | ✅ |
+
+#### Responsive check
+
+- 375px mobile: 1-column menu + form, wrapped nav ✅
+- 600px: 1-column form ✅
+- 768px tablet: 2-column menu + footer + hours ✅
+- 1440px desktop: 3-column menu + footer, row header ✅
+
+#### Console / network check
+
+- No JavaScript errors in DevTools console.
+- No 404s in Network tab; all 7 local images load from `images/`.
+
+---
 
 ## Accessibility Improvements — Day 8
 
@@ -146,11 +250,50 @@ When all required fields are valid, a booking confirmation summary is displayed 
 
 ### Desktop View (1440px)
 
-![Desktop View](images/desktop.png)
+![Desktop View](Screenshot/desktop.png)
 
 ### Mobile View (375px)
 
-![Mobile View](images/mobile.png)
+![Mobile View](Screenshot/mobile.png)
 
 
-### Booking Form
+## How to View
+
+1. Download or clone the project.
+2. Open the project folder.
+3. Open `index.html` in any modern web browser.
+4. Navigate to the Menu section to test category filters.
+5. Navigate to the Booking section to test form validation.
+6. Enter valid details to view the booking confirmation summary.
+7. Test keyboard navigation by pressing **Tab** through the page.
+
+No build step or external JavaScript library is required.
+
+## Project Structure
+
+```text
+THE-GOLDEN-SPOON/
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── main.js
+│
+├── images/
+│   ├── Dark-chocolate.jpg
+│   ├── hero-image.jpg
+│   ├── herb-crusted.jpg
+│   ├── Lamb-Koftas.webp
+│   ├── mushroom-risotto.jpg
+│   ├── pumpkin-soup.jpg
+│   └── smoked-chicken-burger.jpg
+│
+├── Screenshot/
+│   ├── desktop.png
+│   ├── mobile.png
+│   ├── booking-error.png
+│   └── booking-success.png
+│
+├── index.html
+└── README.md

@@ -1,29 +1,25 @@
 
+// ==========================================
+// DAY 6: MENU FILTER
+// ==========================================
 
 const filterButtons = document.querySelectorAll(".filter-btn");
 const menuCards = document.querySelectorAll(".menu-card");
 
+// Show only menu cards matching the selected category.
 filterButtons.forEach(button => {
-
   button.addEventListener("click", () => {
-
     const selectedCategory = button.dataset.filter;
 
     menuCards.forEach(card => {
-
-      const cardCategory = card.dataset.category;
-
-      if (
+      const matchesCategory =
         selectedCategory === "all" ||
-        cardCategory === selectedCategory
-      ) {
-        card.hidden = false;
-      } else {
-        card.hidden = true;
-      }
+        card.dataset.category === selectedCategory;
 
+      card.hidden = !matchesCategory;
     });
 
+    // Update the active button and accessibility state.
     filterButtons.forEach(btn => {
       btn.classList.remove("active");
       btn.setAttribute("aria-pressed", "false");
@@ -31,12 +27,13 @@ filterButtons.forEach(button => {
 
     button.classList.add("active");
     button.setAttribute("aria-pressed", "true");
-
   });
-
 });
 
 
+// ==========================================
+// DAY 7: BOOKING FORM VALIDATION
+// ==========================================
 
 const bookingForm = document.querySelector("#booking-form");
 
@@ -48,8 +45,16 @@ const noteInput = document.querySelector("#booking-note");
 
 const successMessage = document.querySelector("#booking-success");
 
+// Reuse error elements instead of selecting them repeatedly.
+const errorElements = {
+  "customer-name": document.querySelector("#name-error"),
+  phone: document.querySelector("#phone-error"),
+  "booking-date": document.querySelector("#date-error"),
+  guests: document.querySelector("#guests-error")
+};
 
 
+// Set today's date as the minimum booking date.
 const today = new Date();
 
 const localToday =
@@ -60,39 +65,26 @@ const localToday =
 dateInput.min = localToday;
 
 
+// ==========================================
+// ERROR HANDLING
+// ==========================================
+
 function showError(input, message) {
-  const errorId = {
-    "customer-name": "name-error",
-    "phone": "phone-error",
-    "booking-date": "date-error",
-    "guests": "guests-error"
-  };
-  const errorElement = document.querySelector("#" + errorId[input.id]);
-  errorElement.textContent = message;
+  errorElements[input.id].textContent = message;
   input.setAttribute("aria-invalid", "true");
 }
 
-
-
 function clearError(input) {
-
-  const errorId = {
-    "customer-name": "name-error",
-    "phone": "phone-error",
-    "booking-date": "date-error",
-    "guests": "guests-error"
-  };
-
-  document.querySelector("#" + errorId[input.id]).textContent = "";
-
+  errorElements[input.id].textContent = "";
   input.removeAttribute("aria-invalid");
-
 }
 
 
+// ==========================================
+// INDIVIDUAL FIELD VALIDATION
+// ==========================================
 
 function validateName() {
-
   const name = nameInput.value.trim();
 
   if (name === "") {
@@ -107,17 +99,12 @@ function validateName() {
 
   clearError(nameInput);
   return true;
-
 }
 
 
-
 function validatePhone() {
-
   const phone = phoneInput.value.trim();
-
   const phonePattern = /^\+?[0-9\s()-]{7,20}$/;
-
   const digitCount = phone.replace(/\D/g, "").length;
 
   if (phone === "") {
@@ -125,20 +112,21 @@ function validatePhone() {
     return false;
   }
 
-  if (!phonePattern.test(phone) || digitCount < 7 || digitCount > 15) {
+  if (
+    !phonePattern.test(phone) ||
+    digitCount < 7 ||
+    digitCount > 15
+  ) {
     showError(phoneInput, "Please enter a valid phone number.");
     return false;
   }
 
   clearError(phoneInput);
   return true;
-
 }
 
 
-
 function validateDate() {
-
   const selectedDate = dateInput.value;
 
   if (selectedDate === "") {
@@ -153,13 +141,10 @@ function validateDate() {
 
   clearError(dateInput);
   return true;
-
 }
 
 
-
 function validateGuests() {
-
   const guests = guestsInput.value.trim();
   const guestNumber = Number(guests);
 
@@ -179,10 +164,12 @@ function validateGuests() {
 
   clearError(guestsInput);
   return true;
-
 }
 
 
+// ==========================================
+// REAL-TIME VALIDATION
+// ==========================================
 
 nameInput.addEventListener("input", validateName);
 phoneInput.addEventListener("input", validatePhone);
@@ -190,13 +177,16 @@ dateInput.addEventListener("change", validateDate);
 guestsInput.addEventListener("input", validateGuests);
 
 
+// ==========================================
+// BOOKING FORM SUBMISSION
+// ==========================================
 
 bookingForm.addEventListener("submit", function(event) {
-
   event.preventDefault();
 
   successMessage.hidden = true;
 
+  // Validate all required fields before showing confirmation.
   const isNameValid = validateName();
   const isPhoneValid = validatePhone();
   const isDateValid = validateDate();
@@ -208,27 +198,20 @@ bookingForm.addEventListener("submit", function(event) {
     !isDateValid ||
     !areGuestsValid
   ) {
-
     const firstInvalidField = bookingForm.querySelector(
       '[aria-invalid="true"]'
     );
 
-    if (firstInvalidField) {
-      firstInvalidField.focus();
-    }
-
+    firstInvalidField?.focus();
     return;
-
   }
 
-
-
+  // Collect validated booking information.
   const customerName = nameInput.value.trim();
   const customerPhone = phoneInput.value.trim();
   const bookingDate = dateInput.value;
   const numberOfGuests = guestsInput.value;
   const specialNote = noteInput.value.trim();
-
 
   const formattedDate = new Date(
     bookingDate + "T00:00:00"
@@ -238,7 +221,7 @@ bookingForm.addEventListener("submit", function(event) {
     year: "numeric"
   });
 
-
+  // Build the confirmation using textContent for safe text output.
   successMessage.replaceChildren();
 
   const heading = document.createElement("h3");
@@ -267,12 +250,9 @@ bookingForm.addEventListener("submit", function(event) {
   );
 
   if (specialNote !== "") {
-
     const note = document.createElement("p");
     note.textContent = "Special note: " + specialNote;
-
     successMessage.append(note);
-
   }
 
   const disclaimer = document.createElement("p");
@@ -282,7 +262,5 @@ bookingForm.addEventListener("submit", function(event) {
   successMessage.append(disclaimer);
 
   successMessage.hidden = false;
-
   successMessage.focus();
-
 });

@@ -60,19 +60,16 @@ const localToday =
 dateInput.min = localToday;
 
 
-
 function showError(input, message) {
-
-  const errorElement = document.querySelector(
-    "#" + input.id.replace("customer-name", "name") +
-    (input.id === "phone" ? "-error" :
-    input.id === "booking-date" ? "-error" :
-    input.id === "guests" ? "-error" : "-error")
-  );
-
+  const errorId = {
+    "customer-name": "name-error",
+    "phone": "phone-error",
+    "booking-date": "date-error",
+    "guests": "guests-error"
+  };
+  const errorElement = document.querySelector("#" + errorId[input.id]);
   errorElement.textContent = message;
   input.setAttribute("aria-invalid", "true");
-
 }
 
 

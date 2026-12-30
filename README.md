@@ -1,8 +1,8 @@
 # The Golden Spoon — Restaurant Homepage
 
 **Intern:** Dua M. Arif  
-**Date:** 28 December 2026  
-**Project:** Day 7 — Forms & Validation: Table Booking Form  
+**Date:** 30 December 2026  
+**Project:** Day 8 — Accessibility & Performance Basics  
 **Internship:** Front-End Web Development
 
 ---
@@ -13,9 +13,11 @@ The Golden Spoon is a fictional neighbourhood restaurant homepage developed as p
 
 The website features a clean, responsive layout with an elegant restaurant-inspired design. It includes a navigation header, hero section, about section, interactive menu, opening hours, table booking form, and contact footer.
 
-For Day 6, I implemented an interactive menu filtering feature using JavaScript, allowing visitors to explore menu items by category without reloading the page.
+Throughout the project, I progressively implemented new features and improvements:
 
-For Day 7, I added a table booking form with JavaScript validation, field-specific error messages, and a booking confirmation summary.
+- **Day 6:** Interactive menu filtering using JavaScript.
+- **Day 7:** Table booking form with JavaScript validation and booking confirmation.
+- **Day 8:** Accessibility and performance improvements to make the website more usable, accessible, and efficient.
 
 The booking form is a practice demonstration. No actual booking information is sent or stored.
 
@@ -24,17 +26,49 @@ The booking form is a practice demonstration. No actual booking information is s
 - **Responsive Navigation:** Navigation links for Home, About, Menu, Hours, Booking, and Contact.
 - **Hero Section:** Restaurant introduction with a Reserve a Table call-to-action.
 - **About Section:** Short introduction to the restaurant.
-- **Interactive Menu:** Six menu items with PKR pricing.
+- **Interactive Menu:** Six menu items with food images and PKR pricing.
 - **Category Filtering:** Four filter buttons — All, Starters, Mains, and Desserts.
 - **Active Button State:** The selected category is visually highlighted.
 - **Instant Filtering:** Menu items update without page reloads.
 - **Opening Hours:** Weekly restaurant schedule.
 - **Table Booking Form:** Fields for full name, phone number, booking date, number of guests, and an optional special note.
-- **Correct Input Types:** Uses appropriate HTML input types including `text`, `tel`, `date`, and `number`.
-- **JavaScript Validation:** Checks required name, phone number format, booking date, and guest limits.
-- **Inline Error Messages:** Friendly, field-specific error messages appear next to invalid fields.
+- **JavaScript Validation:** Validates required fields, phone number format, booking date, and guest limits.
+- **Inline Error Messages:** Field-specific error messages appear next to invalid fields.
 - **Booking Confirmation:** Displays a summary of booking details after successful validation.
 - **Responsive Layout:** Optimised for mobile, tablet, and desktop screens.
+
+## Accessibility Improvements — Day 8
+
+Accessibility improvements were implemented to make the website easier to navigate and use.
+
+- **Meaningful Alt Text:** Added descriptive alt attributes to all food images so screen readers can understand their content.
+- **Skip Navigation Link:** Added a Skip to Main Content link to help keyboard users bypass repetitive navigation.
+- **Keyboard Navigation:** Navigation links, menu filters, and booking form controls can be accessed using the keyboard.
+- **Visible Focus Indicators:** Added visible focus outlines to interactive elements using CSS `:focus-visible`.
+- **Accessible Navigation:** Used descriptive navigation labels with semantic HTML.
+- **Accessible Form Labels:** Connected form labels with their respective input fields.
+- **Error Announcements:** Used `aria-live` to help assistive technologies announce validation messages.
+- **Status Announcements:** Used `role="status"` and `aria-live="polite"` for booking confirmation feedback.
+- **Semantic HTML:** Used meaningful HTML5 elements to improve page structure and accessibility.
+
+## Performance Improvements — Day 8
+
+Several improvements were introduced to support better loading performance.
+
+- **WebP Images:** Used WebP image format for food images to support efficient image delivery.
+- **Image Dimensions:** Added explicit width and height attributes to images to help prevent layout shifts.
+- **Lazy Loading:** Applied `loading="lazy"` to menu images that do not need to load immediately.
+- **Hero Image Priority:** Used `fetchpriority="high"` and `loading="eager"` for the main hero image.
+- **Image Optimization:** Images are prepared for web delivery, with a target size of approximately 200 KB or less per image.
+
+## SEO Improvements — Day 8
+
+Added essential SEO metadata inside the HTML document:
+
+- **Page Title:** Added a descriptive page title identifying the restaurant and its location.
+- **Meta Description:** Added a concise description of the restaurant and its dining experience.
+- **Theme Color:** Added a theme-color meta tag matching the website's visual identity.
+- **Language Attribute:** Used `lang="en"` to identify the page language.
 
 ## Menu Categories
 
@@ -118,50 +152,5 @@ When all required fields are valid, a booking confirmation summary is displayed 
 
 ![Mobile View](images/mobile.png)
 
-### Booking Form — Error State
 
-![Booking Error](images/booking-error.png)
-
-### Booking Form — Success State
-
-![Booking Success](images/booking-success.png)
-
-## How to View
-
-1. Download or clone the project.
-2. Open the project folder.
-3. Open `index.html` in any modern web browser.
-4. Navigate to the Menu section to test category filters.
-5. Navigate to the Booking section to test form validation.
-6. Enter valid details to view the booking confirmation summary.
-
-No build step or external JavaScript library is required.
-
-## Project Structure
-
-```text
-THE-GOLDEN-SPOON/
-│
-├── css/
-│   └── style.css
-│
-├── js/
-│   └── main.js
-│
-├── images/
-│   ├── desktop.png
-│   ├── mobile.png
-│   ├── booking-error.png
-│   └── booking-success.png
-│
-├── index.html
-└── README.md
-```
-
-## Technologies Used
-
-- HTML5
-- CSS3
-- JavaScript (Vanilla JS)
-- CSS Flexbox
-- CSS
+### Booking Form
